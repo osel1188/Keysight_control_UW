@@ -84,7 +84,12 @@ if __name__ == "__main__":
     # each condition has defined number of the intrena cycles - repetities - [inter_cyc = 5] - each condition will be repeated 5 times
     # for STOP press END 
 
-    conditions = [[8000,8130,5,2],[4000,4130,4,4],[7000,7130,4,4],[1000,1130,4,4]]
+    # Conditions are modified in way that each list is coresponding to the one condition - condition is repeated @inter_cyc times than stimulaton moves to another condition. F
+    # Example [[8000,8130, 2,2],[6000, 6030, 4,2]] -> if you use these conditions - It will apply first 8kHz and 8130 Hz with 1mA for both - envelope 130 Hz. Repeat it @inter_cyc times and than it moves to another settings -> 
+    # 6k Hz and 6030 Hz with amplitude 2 mA for first pair and 1 mA for second - envelope 30 Hz. Again repeat it for @inter_cyc times and end the stimulation.. 
+    #  
+
+    conditions = [[8000,8130,5,2],[4000,4130,4,4],[7000,7130,4,4],[1000,1130,4,4]]  # Here you modify in way:  [[freq1, freq2, amp1, amp2],[condition 2], [condition 3], ... .. .. . .. .. . ] 
     Stim_dur = 10      # duration of the stimulation [sec]
     nStim_dur = 10     # duration of the block between stimulations  [sec]
     inter_cyc = 3     # number of repeats 
